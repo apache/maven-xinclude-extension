@@ -27,7 +27,6 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 public class LocalXmlResolver implements XMLResolver {
 
@@ -64,11 +63,11 @@ public class LocalXmlResolver implements XMLResolver {
         if (systemIDUri.getScheme() != null) {
             throw new XMLStreamException("systemID must be a relative URI: " + systemID);
         }
-        Path base = Paths.get(baseUri).normalize();
+        Path base = Path.of(baseUri).normalize();
         if (!base.startsWith(rootDirectory)) {
             return null;
         }
-        Path systemIDPath = Paths.get(systemIDUri.getSchemeSpecificPart()).normalize();
+        Path systemIDPath = Path.of(systemIDUri.getSchemeSpecificPart()).normalize();
         if (systemIDPath.isAbsolute()) {
             throw new XMLStreamException("systemID must be a relative path: " + systemID);
         }
