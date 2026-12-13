@@ -31,7 +31,6 @@ import java.io.StringWriter;
 import java.io.UnsupportedEncodingException;
 import java.io.Writer;
 import java.net.URI;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -52,7 +51,7 @@ class XIncludeTest {
                 + "  <p>120 Mz is adequate for an average home user.</p>\n"
                 + "  <xi:include href=\"disclaimer.xml\"/>\n"
                 + "</document>";
-        Map<String, String> includes = Collections.singletonMap(
+        Map<String, String> includes = Map.of(
                 "http://www.example.com/disclaimer.xml",
                 "<?xml version='1.0'?>\n" + "<disclaimer>\n"
                         + "  <p>The opinions represented herein represent those of the individual\n"
@@ -78,7 +77,7 @@ class XIncludeTest {
                 + "  <p>120 Mz is adequate for an average home user.</p>\n"
                 + "  <xi:include href=\"disclaimer.xml\"/>\n"
                 + "</document>";
-        Map<String, String> includes = Collections.singletonMap(
+        Map<String, String> includes = Map.of(
                 "http://www.example.com/disclaimer.xml",
                 "<?xml version='1.0'?>\n" + "<disclaimer>\n"
                         + "  <p>The opinions represented herein represent those of the individual\n"
@@ -105,7 +104,7 @@ class XIncludeTest {
                 + "  <doc:p>120 Mz is adequate for an average home user.</doc:p>\n"
                 + "  <xi:include href=\"disclaimer.xml\" xpointer=\"element(/1/1)\"/>\n"
                 + "</doc:document>";
-        Map<String, String> includes = Collections.singletonMap(
+        Map<String, String> includes = Map.of(
                 "http://www.example.com/disclaimer.xml",
                 "<?xml version='1.0'?>\n"
                         + "<wrapper xmlns:doc=\"http://example.org/disclaimer\">\n"
@@ -134,7 +133,7 @@ class XIncludeTest {
                 + "  <p>This document has been accessed\n"
                 + "  <xi:include href=\"count.txt\" parse=\"text/plain\"/> times.</p>\n"
                 + "</document>";
-        Map<String, String> includes = Collections.singletonMap("http://www.example.com/count.txt", "324387");
+        Map<String, String> includes = Map.of("http://www.example.com/count.txt", "324387");
         String expected = "<?xml version='1.0'?>\n" + "<document xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n"
                 + "  <p>This document has been accessed\n"
                 + "  324387 times.</p>\n"
@@ -149,7 +148,7 @@ class XIncludeTest {
                 + "  <p>The following is the source of the \"data.xml\" resource:</p>\n"
                 + "  <example><xi:include href=\"data.xml\" parse=\"text/plain\"/></example>\n"
                 + "</document>";
-        Map<String, String> includes = Collections.singletonMap(
+        Map<String, String> includes = Map.of(
                 "http://www.example.com/data.xml",
                 "<?xml version='1.0'?>\n" + "<data>\n" + "  <item><![CDATA[Brooks & Shields]]></item>\n" + "</data>");
         String expected = "<?xml version='1.0'?>\n" + "<document xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n"
@@ -222,7 +221,7 @@ class XIncludeTest {
                 + "<pre><xi:include parse=\"text/plain\" fragid=\"line=2,6\" href=\"code.pl\"/></pre>\n"
                 + "<p>There are four of them.</p>\n"
                 + "</document>";
-        Map<String, String> includes = Collections.singletonMap(
+        Map<String, String> includes = Map.of(
                 "http://www.example.com/code.pl",
                 "#!/usr/bin/perl -- # --*-Perl-*--\n" + "\n"
                         + "use strict;\n"
@@ -305,7 +304,7 @@ class XIncludeTest {
                 + "<xi:include eg:root=\"two\" href=\"src.xml\" xpointer=\"element(def)\"/>\n"
                 + "\n"
                 + "</document>";
-        Map<String, String> includes = Collections.singletonMap(
+        Map<String, String> includes = Map.of(
                 "http://www.example.com/src.xml",
                 "<document>\n" + "  <para>Some paragraph.</para>\n"
                         + "  <para xml:id=\"def\">Some definition.</para>\n"
@@ -336,7 +335,7 @@ class XIncludeTest {
                 + "<xi:include eg:root=\"two\" set-xml-id=\"inc2\" href=\"src-2.xml\" xpointer=\"element(note)\"/>\n"
                 + "\n"
                 + "</document>";
-        Map<String, String> includes = Collections.singletonMap(
+        Map<String, String> includes = Map.of(
                 "http://www.example.com/src-2.xml",
                 "<document>\n"
                         + "  <note xml:id=\"note\"><p>Consider the <phrase xml:id=\"wombat\">Wombat</phrase>.</p></note>\n"
@@ -363,7 +362,7 @@ class XIncludeTest {
                 + "      </xi:include></xi:fallback>\n"
                 + "  </xi:include>\n"
                 + "</div>";
-        Map<String, String> includes = Collections.emptyMap();
+        Map<String, String> includes = Map.of();
         String expected = "<?xml version='1.0'?>\n" + "<div>\n"
                 + "  <a href=\"mailto:bob@example.org\">Report error</a>\n"
                 + "</div>";
