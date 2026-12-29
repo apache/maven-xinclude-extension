@@ -68,3 +68,5 @@ This allows defining a POM with XInclude pointers and XML entities:
 
 </project>
 ```
+
+See [AGENTS.md](AGENTS.md) for project-specific regression checks.
