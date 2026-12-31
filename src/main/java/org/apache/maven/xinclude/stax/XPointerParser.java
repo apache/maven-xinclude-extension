@@ -18,7 +18,7 @@
  */
 package org.apache.maven.xinclude.stax;
 
-import java.util.Hashtable;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
@@ -188,7 +188,7 @@ final class XPointerParser {
         // Current token position
         private int fCurrentTokenIndex;
 
-        private Hashtable<Integer, String> fTokenNames = new Hashtable<>();
+        private HashMap<Integer, String> fTokenNames = new HashMap<>();
 
         /**
          * Constructor
@@ -339,7 +339,7 @@ final class XPointerParser {
             String name = null;
             String prefix;
             String schemeData;
-            StringBuffer schemeDataBuff = new StringBuffer();
+            StringBuilder schemeDataBuff = new StringBuilder();
 
             while (true) {
 
@@ -544,7 +544,7 @@ final class XPointerParser {
          * [8]    NormalChar   ::=    UnicodeChar - [()^]
          * [9]    UnicodeChar  ::=    [#x0-#x10FFFF]
          */
-        private static int scanData(String data, StringBuffer schemeData, int endOffset, int currentOffset) {
+        private static int scanData(String data, StringBuilder schemeData, int endOffset, int currentOffset) {
             while (true) {
 
                 if (currentOffset == endOffset) {

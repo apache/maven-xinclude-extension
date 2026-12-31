@@ -21,7 +21,7 @@ package org.apache.maven.xinclude;
 import javax.xml.stream.XMLStreamException;
 
 import java.io.File;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.DisabledOnOs;
@@ -35,7 +35,7 @@ public class LocalXmlResolverTest {
     @Test
     void testAbsoluteUriWithRelativePath() {
         XMLStreamException exception =
-                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Paths.get("/users/base"))
+                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Path.of("/users/base"))
                         .resolveEntity(null, "file:foo/bar.xml", "file:/users/base/pom.xml", null));
         assertTrue(exception.getMessage().contains("systemID must be a relative URI"), exception.getMessage());
     }
@@ -43,7 +43,7 @@ public class LocalXmlResolverTest {
     @Test
     void testAbsoluteUriWithAbsolutePath() {
         XMLStreamException exception =
-                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Paths.get("/users/base"))
+                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Path.of("/users/base"))
                         .resolveEntity(null, "file:/foo/bar.xml", "file:/users/base/pom.xml", null));
         assertTrue(exception.getMessage().contains("systemID must be a relative URI"), exception.getMessage());
     }
@@ -52,7 +52,7 @@ public class LocalXmlResolverTest {
     @DisabledOnOs(OS.WINDOWS)
     void testRelativeUriWithDifferentAbsolutePath() {
         XMLStreamException exception =
-                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Paths.get("/users/base"))
+                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Path.of("/users/base"))
                         .resolveEntity(null, "/foo/bar.xml", "file:/users/base/pom.xml", null));
         assertTrue(exception.getMessage().contains("systemID must be a relative path"), exception.getMessage());
     }
@@ -61,7 +61,7 @@ public class LocalXmlResolverTest {
     void testRelativeUriWithDifferentAbsolutePathWin() {
         // `C:/users` is parsed as a `C` scheme !
         XMLStreamException exception =
-                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Paths.get("/users/base"))
+                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Path.of("/users/base"))
                         .resolveEntity(null, "C:/foo/bar.xml", "file:/users/base/pom.xml", null));
         assertTrue(exception.getMessage().contains("systemID must be a relative URI"), exception.getMessage());
     }
@@ -70,7 +70,7 @@ public class LocalXmlResolverTest {
     @DisabledOnOs(OS.WINDOWS)
     void testRelativeUriWithSameAbsolutePath() {
         XMLStreamException exception =
-                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Paths.get("/users/base"))
+                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Path.of("/users/base"))
                         .resolveEntity(null, "/users/base/foo/bar.xml", "file:/users/base/pom.xml", null));
         assertTrue(exception.getMessage().contains("systemID must be a relative path"), exception.getMessage());
     }
@@ -79,7 +79,7 @@ public class LocalXmlResolverTest {
     void testRelativeUriWithSameAbsolutePathWin() {
         // `C:/users` is parsed as a `C` scheme !
         XMLStreamException exception =
-                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Paths.get("/users/base"))
+                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Path.of("/users/base"))
                         .resolveEntity(null, "C:/users/base/foo/bar.xml", "file:/users/base/pom.xml", null));
         assertTrue(exception.getMessage().contains("systemID must be a relative URI"), exception.getMessage());
     }
@@ -87,7 +87,7 @@ public class LocalXmlResolverTest {
     @Test
     void testRelativeUriWithRelativeUriToParentOutsideTree() {
         XMLStreamException exception =
-                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Paths.get("/users/base"))
+                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Path.of("/users/base"))
                         .resolveEntity(null, "../../bar.xml", "file:/users/base/foo/pom.xml", null));
         assertTrue(
                 exception.getMessage().contains("systemID cannot refer to a path outside rootDirectory"),
@@ -97,7 +97,7 @@ public class LocalXmlResolverTest {
     @Test
     void testRelativeUriWithRelativeUriToParentInsideTree() {
         XMLStreamException exception =
-                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Paths.get("/users/base"))
+                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Path.of("/users/base"))
                         .resolveEntity(null, "../bar.xml", "file:/users/base/foo/pom.xml", null));
         assertTrue(
                 exception.getMessage().contains("Unable to create Source")
@@ -108,7 +108,7 @@ public class LocalXmlResolverTest {
     @Test
     void testRelativeUriWithRelativePath() {
         XMLStreamException exception =
-                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Paths.get("/users/base"))
+                assertThrows(XMLStreamException.class, () -> new LocalXmlResolver(Path.of("/users/base"))
                         .resolveEntity(null, "foo/bar.xml", "file:/users/base/pom.xml", null));
         assertTrue(
                 exception.getMessage().contains("Unable to create Source")
